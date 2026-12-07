@@ -1,0 +1,2721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dip &amp; Dust Churro Co. — Cerritos, CA</title>
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & BASE RESET
+       ========================================================================== */
+    :root {
+      --bg-white: #FFFFFF;
+      --bg-cream: #FAF8F5;
+      --bg-sand: #F3EFE8;
+      --ink-black: #111111;
+      --ink-muted: #55524D;
+      --ink-subtle: #827D75;
+      --gold: #C59B43;
+      --gold-dark: #9E782B;
+      --gold-tint: rgba(197, 155, 67, 0.12);
+      --border-subtle: rgba(17, 17, 17, 0.11);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-serif: Georgia, "Times New Roman", Times, serif;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-pill: 999px;
+      --shadow-soft: 0 18px 40px rgba(17, 17, 17, 0.06);
+      --shadow-card: 0 8px 24px rgba(17, 17, 17, 0.04);
+      --transition: all 0.2s ease;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      background-color: var(--bg-white);
+      color: var(--ink-black);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    svg {
+      display: block;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding: 0 2rem;
+      }
+    }
+
+    .serif {
+      font-family: var(--font-serif);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+    }
+
+    .section-pad {
+      padding: 4.5rem 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    @media (min-width: 960px) {
+      .section-pad {
+        padding: 6rem 0;
+      }
+    }
+
+    /* Buttons */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.95rem 1.75rem;
+      background-color: var(--ink-black);
+      color: var(--bg-white);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      border-radius: var(--radius-md);
+      transition: var(--transition);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--gold);
+      color: var(--ink-black);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.95rem 1.75rem;
+      background-color: var(--bg-white);
+      color: var(--ink-black);
+      border: 1px solid rgba(17, 17, 17, 0.25);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      border-radius: var(--radius-md);
+      transition: var(--transition);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--ink-black);
+      background-color: var(--bg-cream);
+    }
+
+    /* ==========================================================================
+       2. STICKY TOP NAVIGATION BAR
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      width: 100%;
+      background-color: rgba(255, 255, 255, 0.97);
+      border-bottom: 1px solid var(--border-subtle);
+      backdrop-filter: blur(10px);
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 4.6rem;
+      gap: 1rem;
+    }
+
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-shrink: 0;
+    }
+
+    .emblem-badge {
+      width: 2.6rem;
+      height: 2.6rem;
+      border-radius: 50%;
+      background-color: var(--bg-cream);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+
+    .brand-link:hover .emblem-badge {
+      border-color: var(--gold);
+    }
+
+    .brand-text-stack {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      line-height: 1.1;
+      color: var(--ink-black);
+    }
+
+    .brand-sub {
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-top: 0.15rem;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 1.75rem;
+    }
+
+    @media (min-width: 920px) {
+      .nav-links {
+        display: flex;
+      }
+    }
+
+    .nav-links a {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: rgba(17, 17, 17, 0.84);
+      white-space: nowrap;
+      padding: 0.4rem 0;
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--gold-dark);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-shrink: 0;
+    }
+
+    .bag-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.62rem 1.15rem;
+      border-radius: var(--radius-pill);
+      background-color: var(--ink-black);
+      color: var(--bg-white);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      transition: var(--transition);
+    }
+
+    .bag-trigger:hover {
+      background-color: var(--gold);
+      color: var(--ink-black);
+    }
+
+    .mobile-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 50%;
+      border: 1px solid var(--border-subtle);
+      color: var(--ink-black);
+      background-color: var(--bg-white);
+    }
+
+    @media (min-width: 920px) {
+      .mobile-toggle {
+        display: none;
+      }
+    }
+
+    .mobile-drawer {
+      display: none;
+      border-top: 1px solid var(--border-subtle);
+      background-color: var(--bg-white);
+      padding: 0.75rem 1.25rem 1.25rem;
+    }
+
+    .mobile-drawer.open {
+      display: block;
+    }
+
+    .mobile-drawer a {
+      display: block;
+      padding: 0.75rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--ink-black);
+    }
+
+    .mobile-drawer a:hover {
+      background-color: var(--bg-cream);
+      color: var(--gold-dark);
+    }
+
+    /* ==========================================================================
+       3. HERO SECTION
+       ========================================================================== */
+    .hero-section {
+      background-color: var(--bg-cream);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 3.5rem 0 4.5rem;
+    }
+
+    @media (min-width: 960px) {
+      .hero-section {
+        padding: 5rem 0 5.5rem;
+      }
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    @media (min-width: 960px) {
+      .hero-grid {
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 3.5rem;
+      }
+    }
+
+    .location-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.45rem 1rem;
+      border-radius: var(--radius-pill);
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 1.5rem;
+    }
+
+    .gold-dot {
+      width: 0.5rem;
+      height: 0.5rem;
+      border-radius: 50%;
+      background-color: var(--gold);
+    }
+
+    .location-pill span {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-black);
+    }
+
+    .hero-headline {
+      font-family: var(--font-serif);
+      font-size: clamp(2.6rem, 5vw, 4.1rem);
+      font-weight: 700;
+      line-height: 1.06;
+      letter-spacing: -0.015em;
+      color: var(--ink-black);
+    }
+
+    .hero-headline em {
+      font-style: italic;
+      color: var(--gold-dark);
+      font-weight: 600;
+    }
+
+    .hero-sub {
+      margin-top: 1.25rem;
+      font-size: 1.04rem;
+      color: var(--ink-muted);
+      max-width: 34rem;
+      line-height: 1.65;
+    }
+
+    .hero-cta-row {
+      margin-top: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .hero-metrics {
+      margin-top: 2.5rem;
+      padding-top: 1.75rem;
+      border-top: 1px solid var(--border-subtle);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      max-width: 33rem;
+    }
+
+    .metric-val {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--ink-black);
+      line-height: 1.2;
+    }
+
+    .metric-lbl {
+      font-size: 0.76rem;
+      color: var(--ink-subtle);
+      margin-top: 0.2rem;
+    }
+
+    /* Hero Right Column Showcase Card */
+    .hero-showcase-card {
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1rem;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .hero-illustration-frame {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 45%, #2B231C 0%, #14110E 100%);
+      border: 1px solid rgba(17, 17, 17, 0.08);
+    }
+
+    .hero-logo-floating {
+      position: absolute;
+      top: 0.9rem;
+      right: 0.9rem;
+      background-color: rgba(255, 255, 255, 0.97);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 0.6rem 0.85rem;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    }
+
+    .hero-caption-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.9rem 0.35rem 0.2rem;
+      font-size: 0.76rem;
+    }
+
+    .hero-caption-title {
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-black);
+    }
+
+    .hero-caption-sub {
+      color: var(--ink-subtle);
+    }
+
+    /* ==========================================================================
+       4. SECTION HEADERS & 2-COLUMN GRIDS
+       ========================================================================== */
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      padding-bottom: 2.25rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    @media (min-width: 820px) {
+      .section-header {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 3.6vw, 2.8rem);
+      font-weight: 700;
+      line-height: 1.12;
+      color: var(--ink-black);
+      margin-top: 0.35rem;
+    }
+
+    .section-desc {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      max-width: 26rem;
+    }
+
+    .two-col-grid {
+      margin-top: 2.75rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.75rem;
+      align-items: start;
+    }
+
+    @media (min-width: 960px) {
+      .two-col-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 3.25rem;
+      }
+    }
+
+    /* ==========================================================================
+       5. MENU & INTERACTIVE FLIGHT BUILDER
+       ========================================================================== */
+    .menu-tier-list {
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .menu-tier-item {
+      padding: 1.4rem 0;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .menu-tier-item.featured {
+      background-color: var(--bg-cream);
+      padding: 1.4rem 1.15rem;
+      margin: 0.5rem -1.15rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .tier-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .tier-name {
+      font-family: var(--font-serif);
+      font-size: 1.38rem;
+      font-weight: 700;
+      color: var(--ink-black);
+    }
+
+    .popular-pill {
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.6rem;
+      border-radius: var(--radius-pill);
+      background-color: var(--gold-tint);
+      border: 1px solid rgba(197, 155, 67, 0.45);
+      color: var(--gold-dark);
+    }
+
+    .tier-desc {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      margin-top: 0.35rem;
+      line-height: 1.55;
+    }
+
+    .tier-right {
+      text-align: right;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.55rem;
+    }
+
+    .tier-price {
+      font-family: var(--font-serif);
+      font-size: 1.42rem;
+      font-weight: 700;
+      color: var(--ink-black);
+    }
+
+    .btn-add-sm {
+      padding: 0.48rem 0.9rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-white);
+      color: var(--ink-black);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      transition: var(--transition);
+    }
+
+    .btn-add-sm:hover,
+    .btn-add-sm.dark {
+      background-color: var(--ink-black);
+      color: var(--bg-white);
+      border-color: var(--ink-black);
+    }
+
+    .btn-add-sm.dark:hover {
+      background-color: var(--gold);
+      color: var(--ink-black);
+      border-color: var(--gold);
+    }
+
+    .allergen-box {
+      margin-top: 1.5rem;
+      padding: 1.1rem 1.25rem;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-cream);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    .allergen-box strong {
+      display: block;
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-black);
+      margin-bottom: 0.25rem;
+    }
+
+    /* Configurator Box */
+    .configurator-card {
+      background-color: var(--bg-cream);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    @media (min-width: 640px) {
+      .configurator-card {
+        padding: 2.25rem;
+      }
+    }
+
+    .config-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .config-title {
+      font-family: var(--font-serif);
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: var(--ink-black);
+      margin-top: 0.25rem;
+    }
+
+    .config-price {
+      font-family: var(--font-serif);
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--ink-black);
+    }
+
+    .config-group {
+      margin-top: 1.5rem;
+    }
+
+    .config-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.7rem;
+    }
+
+    .config-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-black);
+    }
+
+    .config-hint {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--gold-dark);
+    }
+
+    .pill-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.65rem;
+    }
+
+    @media (min-width: 520px) {
+      .pill-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .choice-pill {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      padding: 0.85rem 0.9rem;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-white);
+      border: 1.5px solid var(--border-subtle);
+      transition: var(--transition);
+    }
+
+    .choice-pill:hover {
+      border-color: rgba(17, 17, 17, 0.45);
+    }
+
+    .choice-pill.selected {
+      border-color: var(--ink-black);
+      box-shadow: 0 0 0 1px var(--ink-black);
+    }
+
+    .swatch-dot {
+      width: 0.75rem;
+      height: 0.75rem;
+      border-radius: 50%;
+      margin-bottom: 0.45rem;
+      border: 1px solid rgba(0, 0, 0, 0.18);
+    }
+
+    .pill-name {
+      font-size: 0.81rem;
+      font-weight: 700;
+      color: var(--ink-black);
+    }
+
+    .pill-note {
+      font-size: 0.72rem;
+      color: var(--ink-subtle);
+      margin-top: 0.15rem;
+    }
+
+    .summary-box {
+      margin-top: 1.5rem;
+      padding: 1rem 1.15rem;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .summary-box-title {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-subtle);
+    }
+
+    .summary-box-text {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--ink-black);
+      margin-top: 0.35rem;
+    }
+
+    /* ==========================================================================
+       6. BRANDED MERCHANDISE CAPSULE
+       ========================================================================== */
+    .merch-section {
+      background-color: var(--bg-cream);
+    }
+
+    .merch-grid {
+      margin-top: 2.75rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 600px) {
+      .merch-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .merch-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .merch-card {
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: var(--transition);
+    }
+
+    .merch-card:hover {
+      box-shadow: var(--shadow-soft);
+      transform: translateY(-2px);
+    }
+
+    .merch-visual {
+      aspect-ratio: 1 / 1;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-cream);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .merch-title-row {
+      margin-top: 1rem;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .merch-name {
+      font-family: var(--font-serif);
+      font-size: 1.22rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--ink-black);
+    }
+
+    .merch-price {
+      font-family: var(--font-serif);
+      font-size: 1.22rem;
+      font-weight: 700;
+      color: var(--ink-black);
+    }
+
+    .merch-desc {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      margin-top: 0.4rem;
+      line-height: 1.5;
+    }
+
+    .merch-controls {
+      margin-top: 1.15rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .swatch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .swatch-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .swatch-list {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .color-swatch {
+      width: 1.25rem;
+      height: 1.25rem;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.25);
+      transition: var(--transition);
+    }
+
+    .color-swatch.active {
+      box-shadow: 0 0 0 2px var(--bg-white), 0 0 0 3.5px var(--ink-black);
+    }
+
+    .size-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.35rem;
+    }
+
+    .size-btn {
+      padding: 0.38rem 0;
+      border-radius: 6px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      background-color: var(--bg-cream);
+      border: 1px solid var(--border-subtle);
+      color: var(--ink-black);
+      transition: var(--transition);
+    }
+
+    .size-btn.active {
+      background-color: var(--ink-black);
+      color: var(--bg-white);
+      border-color: var(--ink-black);
+    }
+
+    .one-size-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-subtle);
+      padding: 0.38rem 0;
+    }
+
+    /* ==========================================================================
+       7. ABOUT US, FOUNDER BIO & BRAND IDENTITY
+       ========================================================================== */
+    .story-copy {
+      font-size: 0.98rem;
+      color: var(--ink-muted);
+      line-height: 1.7;
+      margin-top: 1.15rem;
+    }
+
+    .founder-card {
+      margin-top: 1.5rem;
+      padding: 1.45rem 1.55rem;
+      background-color: var(--bg-cream);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      gap: 1.15rem;
+      align-items: start;
+    }
+
+    @media (max-width: 520px) {
+      .founder-card {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .founder-monogram {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background-color: var(--ink-black);
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      border: 2px solid var(--gold);
+    }
+
+    .founder-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--ink-black);
+      margin: 0.25rem 0 0.45rem;
+    }
+
+    .founder-card p {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      line-height: 1.62;
+    }
+
+    .slogan-card {
+      margin-top: 1.25rem;
+      padding: 1.25rem 1.45rem;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-cream);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .slogan-quote {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.48rem;
+      font-weight: 700;
+      color: var(--ink-black);
+      margin-top: 0.2rem;
+    }
+
+    .slogan-sub {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--gold-dark);
+      margin-top: 0.3rem;
+    }
+
+    .vm-grid {
+      margin-top: 1rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    @media (min-width: 600px) {
+      .vm-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .vm-card {
+      padding: 1.3rem;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-cream);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .vm-card h4 {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-black);
+    }
+
+    .vm-card p {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      margin-top: 0.5rem;
+      line-height: 1.6;
+    }
+
+    .identity-panel {
+      background-color: var(--bg-cream);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+    }
+
+    @media (min-width: 640px) {
+      .identity-panel {
+        padding: 2.25rem;
+      }
+    }
+
+    .logo-specimen-grid {
+      margin-top: 1.5rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.15rem;
+    }
+
+    @media (min-width: 560px) {
+      .logo-specimen-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .specimen-card {
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+    }
+
+    .specimen-tag {
+      align-self: flex-start;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-subtle);
+    }
+
+    .specimen-art {
+      margin: 1.4rem 0;
+      min-height: 5.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .specimen-caption {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    .palette-strip {
+      margin-top: 1.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border-subtle);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+    }
+
+    @media (max-width: 520px) {
+      .palette-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .palette-chip {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 0.55rem 0.7rem;
+    }
+
+    .chip-circle {
+      width: 1.15rem;
+      height: 1.15rem;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 1px solid rgba(0, 0, 0, 0.18);
+    }
+
+    .chip-info strong {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--ink-black);
+    }
+
+    .chip-info span {
+      display: block;
+      font-size: 0.65rem;
+      color: var(--ink-subtle);
+    }
+
+    /* ==========================================================================
+       8. CUSTOMER TESTIMONIALS (CERRITOS STUDENT REVIEWS)
+       ========================================================================== */
+    .testimonials-section {
+      background-color: var(--bg-white);
+    }
+
+    .testimonials-grid {
+      margin-top: 2.5rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 900px) {
+      .testimonials-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .testimonial-card {
+      background-color: var(--bg-cream);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-card);
+    }
+
+    .testimonial-stars {
+      color: var(--gold);
+      font-size: 0.95rem;
+      letter-spacing: 0.14em;
+      margin-bottom: 0.85rem;
+    }
+
+    .testimonial-text {
+      font-size: 0.94rem;
+      line-height: 1.65;
+      color: var(--ink-black);
+      margin-bottom: 1.35rem;
+    }
+
+    .testimonial-author {
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .testimonial-name {
+      display: block;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--ink-black);
+    }
+
+    .testimonial-role {
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+    }
+
+    .testimonial-order {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      background-color: var(--gold-tint);
+      padding: 0.3rem 0.65rem;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+    }
+
+    /* ==========================================================================
+       9. HOURS, CONTACT & EVENT INQUIRY
+       ========================================================================== */
+    .contact-section {
+      background-color: var(--bg-cream);
+    }
+
+    .hours-card {
+      margin-top: 1.75rem;
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.35rem 1.5rem;
+    }
+
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 0.88rem;
+    }
+
+    .hours-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .hours-row:first-child {
+      padding-top: 0;
+    }
+
+    .contact-meta {
+      margin-top: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    .contact-meta strong {
+      color: var(--ink-black);
+    }
+
+    .form-card {
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    @media (min-width: 640px) {
+      .form-card {
+        padding: 2.25rem;
+      }
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    @media (min-width: 560px) {
+      .form-grid-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .field-group {
+      margin-top: 1rem;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-black);
+      margin-bottom: 0.4rem;
+    }
+
+    .field-input {
+      width: 100%;
+      padding: 0.8rem 0.95rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-cream);
+      font-family: inherit;
+      font-size: 0.88rem;
+      color: var(--ink-black);
+      transition: var(--transition);
+    }
+
+    .field-input:focus {
+      outline: none;
+      border-color: var(--ink-black);
+      background-color: var(--bg-white);
+    }
+
+    .confirmation-banner {
+      display: none;
+      margin-top: 1.15rem;
+      padding: 1rem 1.15rem;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-cream);
+      border: 1px solid var(--gold);
+      font-size: 0.85rem;
+      color: var(--ink-black);
+    }
+
+    .confirmation-banner.visible {
+      display: block;
+    }
+
+    /* ==========================================================================
+       10. FOOTER, SLIDE-OUT ORDER BAG & TOAST
+       ========================================================================== */
+    .site-footer {
+      background-color: var(--ink-black);
+      color: var(--bg-white);
+      padding: 3.5rem 0 2.5rem;
+    }
+
+    .footer-top {
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+      padding-bottom: 2.25rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    @media (min-width: 768px) {
+      .footer-top {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .footer-emblem {
+      width: 3rem;
+      height: 3rem;
+      border-radius: 50%;
+      background-color: var(--bg-white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.35rem;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .footer-nav a:hover {
+      color: var(--gold);
+    }
+
+    .footer-bottom {
+      padding-top: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      font-size: 0.76rem;
+      color: rgba(255, 255, 255, 0.55);
+    }
+
+    @media (min-width: 640px) {
+      .footer-bottom {
+        flex-direction: row;
+        justify-content: space-between;
+      }
+    }
+
+    /* Drawer Overlay */
+    .drawer-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background-color: rgba(17, 17, 17, 0.52);
+      display: none;
+      justify-content: flex-end;
+    }
+
+    .drawer-overlay.open {
+      display: flex;
+    }
+
+    .drawer-panel {
+      width: 100%;
+      max-width: 26rem;
+      height: 100%;
+      background-color: var(--bg-white);
+      border-left: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: -15px 0 40px rgba(0, 0, 0, 0.16);
+    }
+
+    .drawer-header {
+      padding: 1.35rem 1.5rem;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .drawer-close {
+      width: 2.25rem;
+      height: 2.25rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      color: var(--ink-black);
+    }
+
+    .drawer-pickup {
+      padding: 0.85rem 1.5rem;
+      background-color: var(--bg-cream);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.78rem;
+    }
+
+    .drawer-pickup select {
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      padding: 0.35rem 0.55rem;
+      font-size: 0.76rem;
+      background-color: var(--bg-white);
+      color: var(--ink-black);
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .bag-item-card {
+      padding: 0.9rem 1rem;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-cream);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .qty-btn {
+      width: 1.75rem;
+      height: 1.75rem;
+      border-radius: 6px;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-white);
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--ink-black);
+    }
+
+    .drawer-footer {
+      padding: 1.35rem 1.5rem;
+      border-top: 1px solid var(--border-subtle);
+      background-color: var(--bg-cream);
+    }
+
+    .subtotal-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+
+    .toast-pill {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 300;
+      padding: 0.8rem 1.25rem;
+      border-radius: var(--radius-pill);
+      background-color: var(--ink-black);
+      color: var(--bg-white);
+      font-size: 0.8rem;
+      font-weight: 600;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: var(--transition);
+    }
+
+    .toast-pill.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       1. STICKY TOP NAVIGATION MENU BAR
+       ======================================================================== -->
+  <header class="site-header">
+    <div class="container nav-bar">
+      <!-- Left: Minimalist d&d. Monogram Emblem + Brand Lockup -->
+      <a href="#home" class="brand-link" aria-label="Dip & Dust Churro Co. Home">
+        <div class="emblem-badge">
+          <svg viewBox="0 0 120 68" width="32" height="19" aria-hidden="true">
+            <text x="6" y="48" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-weight="500" font-size="44" letter-spacing="-2" fill="#111111">d&amp;d</text>
+            <circle cx="96" cy="45" r="3.2" fill="#111111" />
+            <circle cx="106" cy="45" r="3.2" fill="#111111" />
+            <circle cx="101" cy="36.5" r="3.2" fill="#C59B43" />
+          </svg>
+        </div>
+        <div class="brand-text-stack">
+          <span class="brand-title">DIP &amp; DUST</span>
+          <span class="brand-sub">Churro Co.</span>
+        </div>
+      </a>
+
+      <!-- Center: Single-Row Desktop Navigation -->
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#home">Home</a>
+        <a href="#menu">Menu &amp; Flight Builder</a>
+        <a href="#merch">Merch</a>
+        <a href="#about">About Us</a>
+        <a href="#contact">Hours &amp; Contact</a>
+      </nav>
+
+      <!-- Right: Live Bag Button + Mobile Hamburger -->
+      <div class="nav-actions">
+        <button type="button" class="bag-trigger" id="open-bag-btn" aria-label="Open Order Bag">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span>Bag (<span id="bag-count">0</span>)</span>
+        </button>
+
+        <button type="button" class="mobile-toggle" id="mobile-menu-btn" aria-label="Toggle Menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Responsive Mobile Navigation Drawer -->
+    <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile Navigation">
+      <a href="#home" class="mobile-nav-link">Home</a>
+      <a href="#menu" class="mobile-nav-link">Menu &amp; Flight Builder</a>
+      <a href="#merch" class="mobile-nav-link">Merch</a>
+      <a href="#about" class="mobile-nav-link">About Us</a>
+      <a href="#contact" class="mobile-nav-link">Hours &amp; Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ======================================================================
+         2. EDITORIAL HERO SECTION (#home)
+         ====================================================================== -->
+    <section id="home" class="hero-section">
+      <div class="container hero-grid">
+        <!-- Left Column: Brand Positioning & CTAs -->
+        <div>
+          <div class="location-pill">
+            <span class="gold-dot"></span>
+            <span>Cerritos, California &bull; Custom Churro Flights</span>
+          </div>
+
+          <h1 class="hero-headline">
+            Crispy Down to the <em>Last Bite.</em>
+          </h1>
+
+          <p class="hero-sub">
+            Freshly extruded fluted choux churros served piping hot in ventilated boat trays alongside isolated 2 oz. warm side-car dips and house-milled artisan dusts—engineered so every bite stays crisp from first dip to final crunch.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#flight-builder" class="btn-primary">Build Your Flight</a>
+            <a href="#menu" class="btn-secondary">View Menu</a>
+          </div>
+
+          <div class="hero-metrics">
+            <div>
+              <div class="metric-val">$6.50 Flight</div>
+              <div class="metric-lbl">Signature 3-stick tray</div>
+            </div>
+            <div>
+              <div class="metric-val">3 Dips + 3 Dusts</div>
+              <div class="metric-lbl">Warm 2 oz. side-cars</div>
+            </div>
+            <div>
+              <div class="metric-val">Zero Sogginess</div>
+              <div class="metric-lbl">Separated tray design</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Primary Logo Badge + Overhead Signature Flight Vector Illustration -->
+        <div class="hero-showcase-card">
+          <div class="hero-illustration-frame">
+            <svg viewBox="0 0 640 460" width="100%" height="auto" role="img" aria-label="Overhead studio illustration of the Dip & Dust Signature Churro Flight with white boat tray, three churro sticks, three warm dips, and three artisan dusts">
+              <defs>
+                <radialGradient id="slateBg" cx="50%" cy="48%" r="58%">
+                  <stop offset="0%" stop-color="#352B22" />
+                  <stop offset="100%" stop-color="#14110E" />
+                </radialGradient>
+                <linearGradient id="churroCrust" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#B67628" />
+                  <stop offset="28%" stop-color="#DF9D42" />
+                  <stop offset="55%" stop-color="#F1B75C" />
+                  <stop offset="82%" stop-color="#C88330" />
+                  <stop offset="100%" stop-color="#965D1B" />
+                </linearGradient>
+                <linearGradient id="boatSide" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#FFFFFF" />
+                  <stop offset="100%" stop-color="#E7E1D7" />
+                </linearGradient>
+              </defs>
+
+              <rect width="640" height="460" fill="url(#slateBg)" />
+              <rect x="18" y="18" width="604" height="424" rx="14" fill="none" stroke="#C59B43" stroke-width="1" opacity="0.28" />
+
+              <!-- Top-Left Trio of Artisan Dust Bowls -->
+              <g transform="translate(92, 95)">
+                <circle cx="0" cy="0" r="36" fill="#231F1C" stroke="#C59B43" stroke-width="1.5" />
+                <circle cx="0" cy="0" r="29" fill="#C98B4E" />
+                <circle cx="-8" cy="-6" r="2" fill="#FFF4E4" opacity="0.5" />
+                <circle cx="9" cy="7" r="1.8" fill="#FFF4E4" opacity="0.5" />
+                <text x="0" y="51" text-anchor="middle" fill="#EAE5DC" font-size="8.5" font-weight="700" letter-spacing="1.4" font-family="sans-serif">CINNAMON</text>
+              </g>
+
+              <g transform="translate(185, 82)">
+                <circle cx="0" cy="0" r="36" fill="#231F1C" stroke="#C59B43" stroke-width="1.5" />
+                <circle cx="0" cy="0" r="29" fill="#272321" />
+                <circle cx="-9" cy="-5" r="3.5" fill="#F2EFE9" />
+                <circle cx="8" cy="-8" r="2.8" fill="#F2EFE9" />
+                <circle cx="4" cy="9" r="3.2" fill="#F2EFE9" />
+                <circle cx="-6" cy="8" r="2.2" fill="#F2EFE9" />
+                <text x="0" y="51" text-anchor="middle" fill="#EAE5DC" font-size="8.5" font-weight="700" letter-spacing="1.4" font-family="sans-serif">OREO CRUMB</text>
+              </g>
+
+              <g transform="translate(278, 95)">
+                <circle cx="0" cy="0" r="36" fill="#231F1C" stroke="#C59B43" stroke-width="1.5" />
+                <circle cx="0" cy="0" r="29" fill="#B86B27" />
+                <circle cx="-7" cy="4" r="2.5" fill="#8C4B14" />
+                <circle cx="8" cy="-4" r="2.2" fill="#D98B43" />
+                <text x="0" y="51" text-anchor="middle" fill="#EAE5DC" font-size="8.5" font-weight="700" letter-spacing="1.4" font-family="sans-serif">BISCOFF</text>
+              </g>
+
+              <!-- White Fluted Paper Boat Tray with 3 Golden Churro Sticks -->
+              <g transform="translate(56, 178)">
+                <polygon points="18,225 322,225 344,185 0,185" fill="#0A0806" opacity="0.55" />
+                <polygon points="12,35 328,35 308,205 32,205" fill="url(#boatSide)" stroke="#D6CFC4" stroke-width="2" />
+                <polygon points="32,52 308,52 292,188 48,188" fill="#F7F4EF" stroke="#E2DBD0" stroke-width="1.5" />
+                <text x="170" y="199" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="9" letter-spacing="2" fill="#111111" opacity="0.65">DIP &amp; DUST CHURRO CO.</text>
+
+                <g transform="translate(46, 66)">
+                  <rect x="0" y="0" width="248" height="26" rx="13" fill="url(#churroCrust)" />
+                  <line x1="14" y1="7" x2="234" y2="7" stroke="#854E14" stroke-width="1.6" opacity="0.55" />
+                  <line x1="14" y1="13" x2="234" y2="13" stroke="#FFF2D6" stroke-width="1.3" opacity="0.6" />
+                  <line x1="14" y1="19" x2="234" y2="19" stroke="#854E14" stroke-width="1.6" opacity="0.55" />
+                </g>
+
+                <g transform="translate(52, 104)">
+                  <rect x="0" y="0" width="248" height="26" rx="13" fill="url(#churroCrust)" />
+                  <line x1="14" y1="7" x2="234" y2="7" stroke="#854E14" stroke-width="1.6" opacity="0.55" />
+                  <line x1="14" y1="13" x2="234" y2="13" stroke="#FFF2D6" stroke-width="1.3" opacity="0.6" />
+                  <line x1="14" y1="19" x2="234" y2="19" stroke="#854E14" stroke-width="1.6" opacity="0.55" />
+                </g>
+
+                <g transform="translate(42, 142)">
+                  <rect x="0" y="0" width="248" height="26" rx="13" fill="url(#churroCrust)" />
+                  <line x1="14" y1="7" x2="234" y2="7" stroke="#854E14" stroke-width="1.6" opacity="0.55" />
+                  <line x1="14" y1="13" x2="234" y2="13" stroke="#FFF2D6" stroke-width="1.3" opacity="0.6" />
+                  <line x1="14" y1="19" x2="234" y2="19" stroke="#854E14" stroke-width="1.6" opacity="0.55" />
+                </g>
+              </g>
+
+              <!-- Right Side Vertical Trio of 2 oz. Side-Car Dip Cups -->
+              <g transform="translate(495, 195)">
+                <circle cx="0" cy="0" r="42" fill="#FFFFFF" opacity="0.92" />
+                <circle cx="0" cy="0" r="35" fill="#2A150E" />
+                <path d="M-15 -6 Q0 -16 14 -4" fill="none" stroke="#573022" stroke-width="3" stroke-linecap="round" />
+                <text x="0" y="55" text-anchor="middle" fill="#EAE5DC" font-size="8.5" font-weight="700" letter-spacing="1.4" font-family="sans-serif">HOT FUDGE</text>
+              </g>
+
+              <g transform="translate(495, 295)">
+                <circle cx="0" cy="0" r="42" fill="#FFFFFF" opacity="0.92" />
+                <circle cx="0" cy="0" r="35" fill="#BA6B22" />
+                <path d="M-14 -5 Q0 -15 14 -4" fill="none" stroke="#E59849" stroke-width="3" stroke-linecap="round" />
+                <text x="0" y="55" text-anchor="middle" fill="#EAE5DC" font-size="8.5" font-weight="700" letter-spacing="1.4" font-family="sans-serif">CARAMEL</text>
+              </g>
+
+              <g transform="translate(495, 392)">
+                <circle cx="0" cy="0" r="42" fill="#FFFFFF" opacity="0.92" />
+                <circle cx="0" cy="0" r="35" fill="#F4EAD4" />
+                <circle cx="0" cy="0" r="7" fill="#FFFDF9" />
+                <text x="0" y="53" text-anchor="middle" fill="#EAE5DC" font-size="8.5" font-weight="700" letter-spacing="1.4" font-family="sans-serif">LA LECHERA</text>
+              </g>
+            </svg>
+
+            <!-- Floating Primary Logo Card -->
+            <div class="hero-logo-floating">
+              <svg viewBox="0 0 220 124" width="122" height="68" role="img" aria-label="Dip & Dust Churro Co. Primary Logo">
+                <g transform="translate(110, 32)">
+                  <g transform="rotate(-42)">
+                    <rect x="-25" y="-8" width="50" height="16" rx="6" fill="none" stroke="#111111" stroke-width="2.5" />
+                    <line x1="-21" y1="-3" x2="19" y2="-3" stroke="#111111" stroke-width="1.7" />
+                    <line x1="-21" y1="3" x2="19" y2="3" stroke="#111111" stroke-width="1.7" />
+                    <ellipse cx="21" cy="0" rx="3.4" ry="6.2" fill="#FFFFFF" stroke="#111111" stroke-width="2.1" />
+                  </g>
+                  <circle cx="16" cy="10" r="3.3" fill="#111111" />
+                  <circle cx="8" cy="18" r="3.3" fill="#111111" />
+                  <circle cx="20" cy="20" r="3.3" fill="#111111" />
+                </g>
+                <text x="110" y="85" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="24" letter-spacing="1.4" fill="#111111">DIP &amp; DUST</text>
+                <text x="110" y="109" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="15.5" letter-spacing="2.2" fill="#C59B43">CHURRO CO.</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="hero-caption-bar">
+            <span class="hero-caption-title">Signature Churro Flight &mdash; $6.50</span>
+            <span class="hero-caption-sub">3 Churro Sticks &bull; 2 Side-Car Dips &bull; 2 Artisan Dusts</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. MENU & INTERACTIVE CUSTOM FLIGHT BUILDER (#menu)
+         ====================================================================== -->
+    <section id="menu" class="section-pad">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Menu &amp; Flight Configurator</span>
+            <h2 class="section-title">Signature Flights &amp; Custom Builds</h2>
+          </div>
+          <p class="section-desc">
+            Every tray is fried to order in small batches and served with separated 2 oz. side-car cups so your churros stay crisp down to the last bite.
+          </p>
+        </div>
+
+        <div class="two-col-grid">
+          <!-- Left Column: 4-Tier Menu Cards -->
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+              <span class="eyebrow" style="color:var(--ink-black);">01 &mdash; Menu of Goods</span>
+              <span style="font-size:0.75rem; color:var(--ink-subtle);">Cerritos Pop-Up Pricing</span>
+            </div>
+
+            <div class="menu-tier-list">
+              <!-- Tier 1: Signature Churro Flight -->
+              <div class="menu-tier-item featured">
+                <div>
+                  <div class="tier-header">
+                    <h3 class="tier-name">Signature Churro Flight</h3>
+                    <span class="popular-pill">Most Popular</span>
+                  </div>
+                  <p class="tier-desc">
+                    3 warm fluted churro sticks served in a ventilated white boat tray with 2 dips and 2 dusts of your choice.
+                  </p>
+                </div>
+                <div class="tier-right">
+                  <span class="tier-price">$6.50</span>
+                  <button type="button" class="btn-add-sm dark" onclick="addToBag('Signature Churro Flight (3 Sticks, 2 Dips, 2 Dusts)', 6.50)">
+                    + Add to Bag
+                  </button>
+                </div>
+              </div>
+
+              <!-- Tier 2: Trio Master Flight -->
+              <div class="menu-tier-item">
+                <div>
+                  <div class="tier-header">
+                    <h3 class="tier-name">Trio Master Flight</h3>
+                  </div>
+                  <p class="tier-desc">
+                    4 warm fluted churro sticks paired with all 3 dips (Hot Fudge, Caramel, La Lechera) and all 3 artisan dusts.
+                  </p>
+                </div>
+                <div class="tier-right">
+                  <span class="tier-price">$8.00</span>
+                  <button type="button" class="btn-add-sm" onclick="addToBag('Trio Master Flight (4 Sticks, All 3 Dips, All 3 Dusts)', 8.00)">
+                    + Add to Bag
+                  </button>
+                </div>
+              </div>
+
+              <!-- Tier 3: Solo Dip & Dust Cup -->
+              <div class="menu-tier-item">
+                <div>
+                  <div class="tier-header">
+                    <h3 class="tier-name">Solo Dip &amp; Dust Cup</h3>
+                  </div>
+                  <p class="tier-desc">
+                    2 warm fluted churro sticks with 1 side-car dip cup and 1 artisan dust—ideal for a quick after-school snack.
+                  </p>
+                </div>
+                <div class="tier-right">
+                  <span class="tier-price">$4.00</span>
+                  <button type="button" class="btn-add-sm" onclick="addToBag('Solo Dip & Dust Cup (2 Sticks, 1 Dip, 1 Dust)', 4.00)">
+                    + Add to Bag
+                  </button>
+                </div>
+              </div>
+
+              <!-- Tier 4: Party Flight Box -->
+              <div class="menu-tier-item">
+                <div>
+                  <div class="tier-header">
+                    <h3 class="tier-name">Party Flight Box</h3>
+                  </div>
+                  <p class="tier-desc">
+                    12 warm fluted churro sticks, 6 side-car dip cups, and 6 artisan dust cups—built for campus clubs, study sessions, and events.
+                  </p>
+                </div>
+                <div class="tier-right">
+                  <span class="tier-price">$22.00</span>
+                  <button type="button" class="btn-add-sm" onclick="addToBag('Party Flight Box (12 Sticks, 6 Dips, 6 Dusts)', 22.00)">
+                    + Add to Bag
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="allergen-box">
+              <strong>Add-Ons &amp; Dietary Notes</strong>
+              Extra 2 oz. Side-Car Dip Cup (+$1.00) &bull; Extra Artisan Dust Cup (+$0.75). Fried in 100% cholesterol-free vegetable oil. Contains wheat; dips and cookie dusts contain dairy and soy.
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive Custom Flight Configurator -->
+          <div id="flight-builder" class="configurator-card">
+            <div class="config-top">
+              <div>
+                <span class="eyebrow">02 &mdash; Interactive Builder</span>
+                <h3 class="config-title">Build Your Signature Flight</h3>
+              </div>
+              <span class="config-price">$6.50</span>
+            </div>
+
+            <!-- Step 1: Select Up to 2 Side-Car Dips -->
+            <div class="config-group">
+              <div class="config-label-row">
+                <span class="config-label">Step 1. Select Up to 2 Side-Car Dips</span>
+                <span class="config-hint" id="dip-status">2 of 2 Selected</span>
+              </div>
+              <div class="pill-grid" id="dip-pills">
+                <button type="button" class="choice-pill selected" data-dip="Warm Hot Fudge">
+                  <span class="swatch-dot" style="background-color:#2A150E;"></span>
+                  <span class="pill-name">Warm Hot Fudge</span>
+                  <span class="pill-note">64% dark cocoa</span>
+                </button>
+                <button type="button" class="choice-pill selected" data-dip="Rich Golden Caramel">
+                  <span class="swatch-dot" style="background-color:#BA6B22;"></span>
+                  <span class="pill-name">Rich Golden Caramel</span>
+                  <span class="pill-note">Sea-salt butter</span>
+                </button>
+                <button type="button" class="choice-pill" data-dip="Creamy La Lechera">
+                  <span class="swatch-dot" style="background-color:#F4EAD4;"></span>
+                  <span class="pill-name">Creamy La Lechera</span>
+                  <span class="pill-note">Condensed milk</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 2: Select Up to 2 Artisan Dusts -->
+            <div class="config-group">
+              <div class="config-label-row">
+                <span class="config-label">Step 2. Select Up to 2 Artisan Dusts</span>
+                <span class="config-hint" id="dust-status">2 of 2 Selected</span>
+              </div>
+              <div class="pill-grid" id="dust-pills">
+                <button type="button" class="choice-pill selected" data-dust="Classic Cinnamon Sugar">
+                  <span class="swatch-dot" style="background-color:#C98B4E;"></span>
+                  <span class="pill-name">Classic Cinnamon Sugar</span>
+                  <span class="pill-note">Cassia &amp; cane</span>
+                </button>
+                <button type="button" class="choice-pill" data-dust="Cookies & Cream Crumb">
+                  <span class="swatch-dot" style="background-color:#222222;"></span>
+                  <span class="pill-name">Cookies &amp; Cream Crumb</span>
+                  <span class="pill-note">Crushed Oreo</span>
+                </button>
+                <button type="button" class="choice-pill selected" data-dust="Spiced Biscoff Speculoos">
+                  <span class="swatch-dot" style="background-color:#B86B27;"></span>
+                  <span class="pill-name">Spiced Biscoff Speculoos</span>
+                  <span class="pill-note">Caramelized spice</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Live Selection Summary -->
+            <div class="summary-box">
+              <div class="summary-box-title">Live Flight Summary</div>
+              <p class="summary-box-text" id="flight-summary-text">
+                Signature Churro Flight (3 Warm Sticks) &bull; Dips: Warm Hot Fudge, Rich Golden Caramel &bull; Dusts: Classic Cinnamon Sugar, Spiced Biscoff Speculoos
+              </p>
+            </div>
+
+            <button type="button" id="add-custom-flight" class="btn-primary" style="width:100%; margin-top:1.35rem;">
+              Add Custom Flight ($6.50)
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. BRANDED MERCHANDISE CAPSULE (#merch)
+         ====================================================================== -->
+    <section id="merch" class="section-pad merch-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Streetwear Capsule 01</span>
+            <h2 class="section-title">Branded Merchandise Collection</h2>
+          </div>
+          <p class="section-desc">
+            Heavyweight ring-spun cotton staples, low-profile headwear, and 12 oz. canvas totes finished with our minimalist d&amp;d. monogram.
+          </p>
+        </div>
+
+        <div class="merch-grid" id="merch-grid">
+          <!-- Populated dynamically via JS for interactive swatch & size selection -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. ABOUT US, FOUNDER BIO & BRAND IDENTITY (#about)
+         ====================================================================== -->
+    <section id="about" class="section-pad">
+      <div class="container">
+        <div class="two-col-grid" style="margin-top:0;">
+          <!-- Left Column: Founder Bio, Slogans, Vision & Mission -->
+          <div>
+            <span class="eyebrow">About Us &bull; Cerritos, California</span>
+            <h2 class="section-title">Born After Class, Engineered for Crunch.</h2>
+
+            <p class="story-copy">
+              Founded in Cerritos, California—steps from Cerritos High School, Whitney High School, and Cerritos College—Dip &amp; Dust Churro Co. solves the biggest flaw in traditional street desserts: soggy, pre-glazed dough. By serving warm, fluted choux churro sticks in a ventilated boat tray alongside sealed 2 oz. side-car dips and house-milled cookie dusts, every customer controls the exact dip-to-dust ratio in every bite.
+            </p>
+
+            <!-- About the Founder ("Who I Am") -->
+            <div class="founder-card">
+              <div class="founder-monogram" aria-hidden="true">EW</div>
+              <div>
+                <span class="eyebrow">About the Founder</span>
+                <h3>Evin Wickramasinghe &mdash; 12th-Grade Senior, Cerritos High School</h3>
+                <p>
+                  Hi, I&rsquo;m Evin Wickramasinghe, a senior at Cerritos High School. I created Dip &amp; Dust Churro Co. after noticing that specialty churros across Southern California are always pre-drenched in heavy glazes—turning rubbery and messy within minutes. Keeping warm dips and crushed cookie dusts in separate side-car cups gives Cerritos students and families an affordable, customizable dessert that stays crispy all the way home.
+                </p>
+              </div>
+            </div>
+
+            <div class="slogan-card">
+              <span class="eyebrow">Official Corporate Slogans</span>
+              <p class="slogan-quote">&ldquo;Crispy Down to the Last Bite.&rdquo;</p>
+              <p class="slogan-sub">Campaign Tagline: &ldquo;Your Tray. Your Dip. Your Dust.&rdquo;</p>
+            </div>
+
+            <div class="vm-grid">
+              <div class="vm-card">
+                <h4>Vision Statement</h4>
+                <p>
+                  To redefine the everyday street-dessert experience by transforming the traditional churro into an interactive flavor flight that remains crisp from the first dip to the final bite.
+                </p>
+              </div>
+              <div class="vm-card">
+                <h4>Mission Statement</h4>
+                <p>
+                  Dip &amp; Dust Churro Co. provides fresh, golden churros paired with modular side-car dips and artisan cookie dusts at accessible prices. We deliver a customizable dessert experience for students and families in Cerritos, California, pairing quality ingredients with packaging designed to preserve authentic pastry crunch.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Visual Identity & Color Palette Showcase -->
+          <div class="identity-panel">
+            <span class="eyebrow">Visual Identity &amp; Brand Marks</span>
+            <h3 class="config-title">Official Logo Suite &amp; Palette</h3>
+
+            <div class="logo-specimen-grid">
+              <!-- Primary Logo Specimen -->
+              <div class="specimen-card">
+                <span class="specimen-tag">01. Primary Logo</span>
+                <div class="specimen-art">
+                  <svg viewBox="0 0 220 124" width="165" height="94" role="img" aria-label="Dip & Dust Churro Co. Primary Logo">
+                    <g transform="translate(110, 32)">
+                      <g transform="rotate(-42)">
+                        <rect x="-25" y="-8" width="50" height="16" rx="6" fill="none" stroke="#111111" stroke-width="2.5" />
+                        <line x1="-21" y1="-3" x2="19" y2="-3" stroke="#111111" stroke-width="1.7" />
+                        <line x1="-21" y1="3" x2="19" y2="3" stroke="#111111" stroke-width="1.7" />
+                        <ellipse cx="21" cy="0" rx="3.4" ry="6.2" fill="#FFFFFF" stroke="#111111" stroke-width="2.1" />
+                      </g>
+                      <circle cx="16" cy="10" r="3.3" fill="#111111" />
+                      <circle cx="8" cy="18" r="3.3" fill="#111111" />
+                      <circle cx="20" cy="20" r="3.3" fill="#111111" />
+                    </g>
+                    <text x="110" y="85" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="24" letter-spacing="1.4" fill="#111111">DIP &amp; DUST</text>
+                    <text x="110" y="109" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="15.5" letter-spacing="2.2" fill="#C59B43">CHURRO CO.</text>
+                  </svg>
+                </div>
+                <p class="specimen-caption">
+                  Diagonal fluted churro mark paired with three sugar-dust granules above our editorial serif wordmark.
+                </p>
+              </div>
+
+              <!-- Secondary Emblem Specimen -->
+              <div class="specimen-card">
+                <span class="specimen-tag">02. Secondary Emblem</span>
+                <div class="specimen-art">
+                  <svg viewBox="0 0 130 74" width="130" height="74" role="img" aria-label="d&d. Minimalist Emblem">
+                    <text x="8" y="52" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-weight="400" font-size="48" letter-spacing="-2" fill="#111111">d&amp;d</text>
+                    <circle cx="98" cy="48" r="3.4" fill="#111111" />
+                    <circle cx="109" cy="48" r="3.4" fill="#111111" />
+                    <circle cx="103.5" cy="39" r="3.4" fill="#C59B43" />
+                  </svg>
+                </div>
+                <p class="specimen-caption">
+                  Geometric lowercase monogram anchored by a three-dot dust triad for packaging seals and apparel.
+                </p>
+              </div>
+            </div>
+
+            <!-- Brand Color Palette Swatches -->
+            <div class="palette-strip">
+              <div class="palette-chip">
+                <span class="chip-circle" style="background-color:#FFFFFF;"></span>
+                <div class="chip-info">
+                  <strong>Pure White</strong>
+                  <span>#FFFFFF</span>
+                </div>
+              </div>
+              <div class="palette-chip">
+                <span class="chip-circle" style="background-color:#111111;"></span>
+                <div class="chip-info">
+                  <strong>Charcoal Black</strong>
+                  <span>#111111</span>
+                </div>
+              </div>
+              <div class="palette-chip">
+                <span class="chip-circle" style="background-color:#C59B43;"></span>
+                <div class="chip-info">
+                  <strong>Golden Amber</strong>
+                  <span>#C59B43</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         6. CERRITOS STUDENT REVIEWS (TESTIMONIALS)
+         ====================================================================== -->
+    <section id="reviews" class="section-pad testimonials-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Community Love &bull; Cerritos, CA</span>
+            <h2 class="section-title">Cerritos Student Reviews</h2>
+          </div>
+          <p class="section-desc">
+            Feedback from students across Cerritos High School, Whitney High School, and Cerritos College.
+          </p>
+        </div>
+
+        <div class="testimonials-grid">
+          <article class="testimonial-card">
+            <div>
+              <div class="testimonial-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <p class="testimonial-text">
+                &ldquo;Finally churros that don&rsquo;t get soggy on the walk to the car. Keeping the warm Hot Fudge and Biscoff crumbs in separate side-car cups makes every bite super crunchy.&rdquo;
+              </p>
+            </div>
+            <div class="testimonial-author">
+              <div>
+                <span class="testimonial-name">Maya R.</span>
+                <span class="testimonial-role">Senior, Cerritos High School</span>
+              </div>
+              <span class="testimonial-order">Signature Flight</span>
+            </div>
+          </article>
+
+          <article class="testimonial-card">
+            <div>
+              <div class="testimonial-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <p class="testimonial-text">
+                &ldquo;Dipping into Rich Golden Caramel and then straight into Spiced Biscoff dust is unmatched. Best $6.50 after-class snack near 183rd Street with zero sticky mess.&rdquo;
+              </p>
+            </div>
+            <div class="testimonial-author">
+              <div>
+                <span class="testimonial-name">Marcus T.</span>
+                <span class="testimonial-role">Student, Cerritos College</span>
+              </div>
+              <span class="testimonial-order">Trio Master Flight</span>
+            </div>
+          </article>
+
+          <article class="testimonial-card">
+            <div>
+              <div class="testimonial-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <p class="testimonial-text">
+                &ldquo;We ordered the Party Flight Box for our club meeting and everyone loved customizing their own sticks with La Lechera and Cookies &amp; Cream dust. Super clean presentation.&rdquo;
+              </p>
+            </div>
+            <div class="testimonial-author">
+              <div>
+                <span class="testimonial-name">Sofia L.</span>
+                <span class="testimonial-role">Junior, Whitney High School</span>
+              </div>
+              <span class="testimonial-order">Party Flight Box</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         7. HOURS, POP-UP SCHEDULE & EVENT INQUIRY (#contact)
+         ====================================================================== -->
+    <section id="contact" class="section-pad contact-section">
+      <div class="container">
+        <div class="two-col-grid" style="margin-top:0;">
+          <!-- Left Column: Pop-Up Hours & Contact Details -->
+          <div>
+            <span class="eyebrow">Visit &amp; Connect</span>
+            <h2 class="section-title">Cerritos Pop-Up Hours &amp; Contact</h2>
+            <p class="story-copy" style="margin-top:0.85rem;">
+              Catch our after-school pop-up along the 183rd Street &amp; Cerritos High corridor on weekdays, or visit our weekend stand at Cerritos Towne Center.
+            </p>
+
+            <div class="hours-card">
+              <div class="hours-row">
+                <strong>Mon &ndash; Fri (After-School Window)</strong>
+                <span>2:45 PM &ndash; 5:30 PM (183rd St / Cerritos High Corridor)</span>
+              </div>
+              <div class="hours-row">
+                <strong>Sat &ndash; Sun (Weekend Pop-Up)</strong>
+                <span>12:00 PM &ndash; 6:00 PM (Cerritos Towne Center / Events)</span>
+              </div>
+            </div>
+
+            <div class="contact-meta">
+              <p><strong>Location:</strong> 183rd Street &amp; Bloomfield Ave / Cerritos Towne Center, Cerritos, CA 90703</p>
+              <p><strong>Email:</strong> dipanddustchurro@gmail.com</p>
+              <p><strong>Instagram:</strong> @dipanddustchurro</p>
+            </div>
+          </div>
+
+          <!-- Right Column: Event & Pre-Order Inquiry Form -->
+          <div class="form-card">
+            <span class="eyebrow">Catering &amp; Pre-Orders</span>
+            <h3 class="config-title">Event &amp; Pre-Order Inquiry</h3>
+            <p style="font-size:0.86rem; color:var(--ink-muted); margin-top:0.35rem;">
+              Reserve Party Flight Boxes ($22.00 each — 12 churro sticks, 6 dips, 6 dusts) or pre-order flights for campus club meetings and local events.
+            </p>
+
+            <form id="inquiry-form">
+              <div class="form-grid-2">
+                <div class="field-group">
+                  <label class="field-label" for="inq-name">Full Name</label>
+                  <input class="field-input" id="inq-name" type="text" required placeholder="Maya Rodriguez" />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="inq-email">Email Address</label>
+                  <input class="field-input" id="inq-email" type="email" required placeholder="maya@cerritos.edu" />
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="field-group">
+                  <label class="field-label" for="inq-date">Pickup / Event Date</label>
+                  <input class="field-input" id="inq-date" type="date" required />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="inq-boxes">Order Package</label>
+                  <select class="field-input" id="inq-boxes">
+                    <option>1 Party Flight Box (12 Sticks &bull; $22.00)</option>
+                    <option>2 Party Flight Boxes (24 Sticks &bull; $44.00)</option>
+                    <option>4+ Party Flight Boxes (48+ Sticks &bull; $88.00+)</option>
+                    <option>Individual Signature Flight Pre-Order ($6.50)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="inq-notes">Dip, Dust &amp; Pickup Notes</label>
+                <textarea class="field-input" id="inq-notes" rows="3" placeholder="Share your preferred pickup time in Cerritos and favorite dip/dust combinations..."></textarea>
+              </div>
+
+              <button type="submit" class="btn-primary" style="margin-top:1.25rem;">
+                Submit Event Inquiry
+              </button>
+            </form>
+
+            <div class="confirmation-banner" id="inquiry-confirmation">
+              <strong>Inquiry Received!</strong> Thank you for contacting Dip &amp; Dust Churro Co. We will confirm your Cerritos pickup details at <em>dipanddustchurro@gmail.com</em> within 24 hours.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       8. FOOTER
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="footer-emblem">
+            <svg viewBox="0 0 120 68" width="32" height="20" aria-label="d&d. emblem">
+              <text x="6" y="48" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-weight="500" font-size="44" letter-spacing="-2" fill="#111111">d&amp;d</text>
+              <circle cx="96" cy="45" r="3.2" fill="#111111" />
+              <circle cx="106" cy="45" r="3.2" fill="#111111" />
+              <circle cx="101" cy="36.5" r="3.2" fill="#C59B43" />
+            </svg>
+          </div>
+          <div>
+            <div class="serif" style="font-size:1.2rem; font-weight:700; letter-spacing:0.12em;">DIP &amp; DUST CHURRO CO.</div>
+            <div style="font-size:0.72rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--gold); margin-top:0.2rem;">
+              Crispy Down to the Last Bite.
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-nav">
+          <a href="#home">Home</a>
+          <a href="#menu">Menu &amp; Flight Builder</a>
+          <a href="#merch">Merch</a>
+          <a href="#about">About Us</a>
+          <a href="#contact">Hours &amp; Contact</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Dip &amp; Dust Churro Co. &bull; Cerritos, California</span>
+        <span>@dipanddustchurro &bull; dipanddustchurro@gmail.com</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       9. SLIDE-OUT ORDER BAG DRAWER
+       ======================================================================== -->
+  <div class="drawer-overlay" id="bag-overlay" role="dialog" aria-modal="true" aria-label="Order Bag">
+    <aside class="drawer-panel">
+      <div>
+        <div class="drawer-header">
+          <div>
+            <span class="eyebrow">Cerritos Pickup</span>
+            <h3 class="serif" style="font-size:1.5rem; font-weight:700;">Your Order Bag</h3>
+          </div>
+          <button type="button" class="drawer-close" id="close-bag-btn" aria-label="Close Order Bag">&times;</button>
+        </div>
+
+        <div class="drawer-pickup">
+          <strong>Pickup Spot:</strong>
+          <select id="pickup-spot">
+            <option>183rd St. &amp; Cerritos High Corridor</option>
+            <option>Cerritos Towne Center Weekend Stand</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="drawer-body" id="bag-items">
+        <p style="font-size:0.86rem; color:var(--ink-subtle); text-align:center; padding:2.5rem 0;">
+          Your bag is empty. Add a Churro Flight or merch item to get started.
+        </p>
+      </div>
+
+      <div class="drawer-footer">
+        <div class="subtotal-row">
+          <span style="font-size:0.86rem; font-weight:600; color:var(--ink-muted);">Estimated Subtotal</span>
+          <span class="serif" id="bag-subtotal" style="font-size:1.55rem; font-weight:700;">$0.00</span>
+        </div>
+
+        <button type="button" class="btn-primary" id="reserve-btn" style="width:100%;" disabled>
+          Complete Demo Pickup Order
+        </button>
+
+        <div class="confirmation-banner" id="bag-confirmation" style="margin-top:0.85rem;">
+          <strong>Order Confirmed!</strong> Your small-batch churros are queued for fresh frying at your selected Cerritos pickup spot.
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-pill" id="toast-pill">Added to Bag</div>
+
+  <script>
+    /* ========================================================================
+       STATE & INTERACTIVITY (ZERO EXTERNAL DEPENDENCIES)
+       ======================================================================== */
+    const bag = [];
+
+    const flightState = {
+      dips: ['Warm Hot Fudge', 'Rich Golden Caramel'],
+      dusts: ['Classic Cinnamon Sugar', 'Spiced Biscoff Speculoos'],
+    };
+
+    const merchItems = [
+      {
+        id: 'tee',
+        name: 'Heavyweight Signature Tee',
+        price: 22.00,
+        desc: '100% ring-spun cotton (240 GSM) with minimalist d&d. chest mark.',
+        hasSizes: true,
+        selectedColor: 'Off-White',
+        selectedSize: 'M',
+        colors: [
+          { name: 'Off-White', hex: '#FAF8F5', stroke: '#D6CFC4', ink: '#111111', accent: '#C59B43' },
+          { name: 'Matte Black', hex: '#141414', stroke: '#2C2C2C', ink: '#FFFFFF', accent: '#C59B43' },
+          { name: 'Heather Grey', hex: '#9CA3AF', stroke: '#6B7280', ink: '#111111', accent: '#111111' },
+        ],
+      },
+      {
+        id: 'pullover',
+        name: 'Quarter-Zip Fleece Pullover',
+        price: 38.00,
+        desc: '80/20 cotton-poly French terry fleece with embroidered d&d. emblem.',
+        hasSizes: true,
+        selectedColor: 'Heather Grey',
+        selectedSize: 'L',
+        colors: [
+          { name: 'Heather Grey', hex: '#9CA3AF', stroke: '#6B7280', ink: '#111111', accent: '#C59B43' },
+          { name: 'Matte Black', hex: '#141414', stroke: '#2C2C2C', ink: '#FFFFFF', accent: '#C59B43' },
+        ],
+      },
+      {
+        id: 'cap',
+        name: 'Structured Low-Profile Dad Cap',
+        price: 18.00,
+        desc: 'Heavy chino twill crown with antique brass buckle and d&d. embroidery.',
+        hasSizes: false,
+        selectedColor: 'Matte Black',
+        selectedSize: 'One Size',
+        colors: [
+          { name: 'Matte Black', hex: '#141414', stroke: '#2C2C2C', ink: '#FFFFFF', accent: '#C59B43' },
+          { name: 'Off-White', hex: '#FAF8F5', stroke: '#D6CFC4', ink: '#111111', accent: '#C59B43' },
+        ],
+      },
+      {
+        id: 'tote',
+        name: 'Everyday Heavy Canvas Tote',
+        price: 15.00,
+        desc: '12 oz. heavy cotton canvas in Matte Black with Warm Gold print.',
+        hasSizes: false,
+        selectedColor: 'Matte Black / Gold',
+        selectedSize: 'Standard',
+        colors: [
+          { name: 'Matte Black / Gold', hex: '#141414', stroke: '#2C2C2C', ink: '#C59B43', accent: '#FFFFFF' },
+          { name: 'Off-White', hex: '#FAF8F5', stroke: '#D6CFC4', ink: '#111111', accent: '#C59B43' },
+        ],
+      },
+    ];
+
+    /* Toast Notification */
+    let toastTimer;
+    function showToast(text) {
+      const el = document.getElementById('toast-pill');
+      el.textContent = text;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    /* Mobile Navigation Drawer */
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileDrawer = document.getElementById('mobile-drawer');
+    mobileBtn.addEventListener('click', () => {
+      const isOpen = mobileDrawer.classList.toggle('open');
+      mobileBtn.setAttribute('aria-expanded', String(isOpen));
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileDrawer.classList.remove('open');
+        mobileBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    /* Interactive Custom Flight Configurator */
+    function updateFlightUI() {
+      document.getElementById('dip-status').textContent = `${flightState.dips.length} of 2 Selected`;
+      document.getElementById('dust-status').textContent = `${flightState.dusts.length} of 2 Selected`;
+
+      document.querySelectorAll('#dip-pills .choice-pill').forEach((btn) => {
+        btn.classList.toggle('selected', flightState.dips.includes(btn.dataset.dip));
+      });
+
+      document.querySelectorAll('#dust-pills .choice-pill').forEach((btn) => {
+        btn.classList.toggle('selected', flightState.dusts.includes(btn.dataset.dust));
+      });
+
+      document.getElementById('flight-summary-text').textContent =
+        `Signature Churro Flight (3 Warm Sticks) • Dips: ${flightState.dips.join(', ')} • Dusts: ${flightState.dusts.join(', ')}`;
+    }
+
+    document.querySelectorAll('#dip-pills .choice-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const val = btn.dataset.dip;
+        const idx = flightState.dips.indexOf(val);
+        if (idx > -1) {
+          if (flightState.dips.length > 1) {
+            flightState.dips.splice(idx, 1);
+          } else {
+            showToast('Select at least 1 dip');
+          }
+        } else {
+          if (flightState.dips.length >= 2) {
+            flightState.dips.shift();
+          }
+          flightState.dips.push(val);
+        }
+        updateFlightUI();
+      });
+    });
+
+    document.querySelectorAll('#dust-pills .choice-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const val = btn.dataset.dust;
+        const idx = flightState.dusts.indexOf(val);
+        if (idx > -1) {
+          if (flightState.dusts.length > 1) {
+            flightState.dusts.splice(idx, 1);
+          } else {
+            showToast('Select at least 1 dust');
+          }
+        } else {
+          if (flightState.dusts.length >= 2) {
+            flightState.dusts.shift();
+          }
+          flightState.dusts.push(val);
+        }
+        updateFlightUI();
+      });
+    });
+
+    document.getElementById('add-custom-flight').addEventListener('click', () => {
+      const label = `Custom Signature Flight (Dips: ${flightState.dips.join(' & ')} | Dusts: ${flightState.dusts.join(' & ')})`;
+      addToBag(label, 6.50);
+    });
+
+    /* Merchandise Lookbook SVG Generator & Renderer */
+    function renderApparelSVG(item) {
+      const c = item.colors.find((col) => col.name === item.selectedColor) || item.colors[0];
+      if (item.id === 'tee') {
+        return `
+          <svg viewBox="0 0 220 190" width="165" height="145" aria-hidden="true">
+            <path d="M62 28 L86 20 Q110 30 134 20 L158 28 L188 60 L166 80 L152 66 L152 170 L68 170 L68 66 L54 80 L32 60 Z" fill="${c.hex}" stroke="${c.stroke}" stroke-width="2" />
+            <text x="124" y="68" font-family="sans-serif" font-weight="600" font-size="13" fill="${c.ink}">d&amp;d.</text>
+          </svg>`;
+      }
+      if (item.id === 'pullover') {
+        return `
+          <svg viewBox="0 0 220 190" width="165" height="145" aria-hidden="true">
+            <path d="M60 32 L88 22 L132 22 L160 32 L190 78 L168 92 L152 68 L152 170 L68 170 L68 68 L52 92 L30 78 Z" fill="${c.hex}" stroke="${c.stroke}" stroke-width="2" />
+            <rect x="92" y="16" width="36" height="14" rx="4" fill="${c.hex}" stroke="${c.stroke}" stroke-width="2" />
+            <line x1="110" y1="30" x2="110" y2="66" stroke="${c.accent}" stroke-width="2.5" />
+            <text x="124" y="66" font-family="sans-serif" font-weight="600" font-size="12" fill="${c.ink}">d&amp;d.</text>
+          </svg>`;
+      }
+      if (item.id === 'cap') {
+        return `
+          <svg viewBox="0 0 220 190" width="165" height="145" aria-hidden="true">
+            <path d="M52 114 C52 68, 168 68, 168 114 Z" fill="${c.hex}" stroke="${c.stroke}" stroke-width="2" />
+            <path d="M44 114 Q110 130 178 114 Q154 138 110 138 Q66 138 44 114 Z" fill="${c.hex}" stroke="${c.stroke}" stroke-width="2" />
+            <text x="110" y="102" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="15" fill="${c.ink}">d&amp;d.</text>
+          </svg>`;
+      }
+      return `
+        <svg viewBox="0 0 220 190" width="165" height="145" aria-hidden="true">
+          <path d="M84 62 C84 26, 136 26, 136 62" fill="none" stroke="${c.hex === '#FAF8F5' ? '#111111' : c.hex}" stroke-width="5" stroke-linecap="round" />
+          <rect x="64" y="62" width="92" height="104" rx="6" fill="${c.hex}" stroke="${c.stroke}" stroke-width="2" />
+          <text x="110" y="108" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="13" letter-spacing="1" fill="${c.ink}">DIP &amp; DUST</text>
+          <text x="110" y="126" text-anchor="middle" font-family="sans-serif" font-weight="600" font-size="12" fill="${c.accent}">d&amp;d.</text>
+        </svg>`;
+    }
+
+    function renderMerchGrid() {
+      const grid = document.getElementById('merch-grid');
+      grid.innerHTML = merchItems.map((item) => `
+        <article class="merch-card">
+          <div>
+            <div class="merch-visual">
+              ${renderApparelSVG(item)}
+            </div>
+            <div class="merch-title-row">
+              <h3 class="merch-name">${item.name}</h3>
+              <span class="merch-price">$${item.price.toFixed(2)}</span>
+            </div>
+            <p class="merch-desc">${item.desc}</p>
+          </div>
+
+          <div class="merch-controls">
+            <div class="swatch-row">
+              <span class="swatch-label">${item.selectedColor}</span>
+              <div class="swatch-list">
+                ${item.colors.map((col) => `
+                  <button
+                    type="button"
+                    class="color-swatch ${item.selectedColor === col.name ? 'active' : ''}"
+                    style="background-color:${col.hex};"
+                    aria-label="${col.name}"
+                    onclick="setMerchColor('${item.id}', '${col.name}')"
+                  ></button>
+                `).join('')}
+              </div>
+            </div>
+
+            ${item.hasSizes ? `
+              <div class="size-row">
+                ${['S', 'M', 'L', 'XL'].map((sz) => `
+                  <button
+                    type="button"
+                    class="size-btn ${item.selectedSize === sz ? 'active' : ''}"
+                    onclick="setMerchSize('${item.id}', '${sz}')"
+                  >${sz}</button>
+                `).join('')}
+              </div>
+            ` : `<div class="one-size-label">Size: ${item.selectedSize}</div>`}
+
+            <button type="button" class="btn-primary" style="width:100%; padding:0.75rem 1rem;" onclick="addMerch('${item.id}')">
+              Add to Bag
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function setMerchColor(id, colorName) {
+      const item = merchItems.find((m) => m.id === id);
+      if (item) {
+        item.selectedColor = colorName;
+        renderMerchGrid();
+      }
+    }
+
+    function setMerchSize(id, size) {
+      const item = merchItems.find((m) => m.id === id);
+      if (item) {
+        item.selectedSize = size;
+        renderMerchGrid();
+      }
+    }
+
+    function addMerch(id) {
+      const item = merchItems.find((m) => m.id === id);
+      if (item) {
+        addToBag(`${item.name} (${item.selectedColor}, ${item.selectedSize})`, item.price);
+      }
+    }
+
+    /* Order Bag Functions */
+    function addToBag(title, price) {
+      const existing = bag.find((entry) => entry.title === title);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        bag.push({ title, price, qty: 1 });
+      }
+      renderBag();
+      showToast(`Added to Bag: ${title}`);
+    }
+
+    function changeBagQty(idx, delta) {
+      bag[idx].qty += delta;
+      if (bag[idx].qty <= 0) {
+        bag.splice(idx, 1);
+      }
+      renderBag();
+    }
+
+    function renderBag() {
+      const countEl = document.getElementById('bag-count');
+      const itemsEl = document.getElementById('bag-items');
+      const subtotalEl = document.getElementById('bag-subtotal');
+      const reserveBtn = document.getElementById('reserve-btn');
+
+      const totalQty = bag.reduce((sum, i) => sum + i.qty, 0);
+      const subtotal = bag.reduce((sum, i) => sum + i.price * i.qty, 0);
+
+      countEl.textContent = totalQty;
+      subtotalEl.textContent = `$${subtotal.toFixed(2)}`;
+      reserveBtn.disabled = bag.length === 0;
+
+      if (bag.length === 0) {
+        itemsEl.innerHTML = `<p style="font-size:0.86rem; color:var(--ink-subtle); text-align:center; padding:2.5rem 0;">Your bag is empty. Add a Churro Flight or merch item to get started.</p>`;
+        return;
+      }
+
+      itemsEl.innerHTML = bag.map((item, idx) => `
+        <div class="bag-item-card">
+          <div>
+            <div style="font-size:0.82rem; font-weight:700; color:var(--ink-black);">${item.title}</div>
+            <div style="font-size:0.78rem; color:var(--ink-muted); margin-top:0.2rem;">$${(item.price * item.qty).toFixed(2)}</div>
+          </div>
+          <div class="qty-controls">
+            <button type="button" class="qty-btn" onclick="changeBagQty(${idx}, -1)">&minus;</button>
+            <span style="font-size:0.8rem; font-weight:700; min-width:1rem; text-align:center;">${item.qty}</span>
+            <button type="button" class="qty-btn" onclick="changeBagQty(${idx}, 1)">+</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    /* Drawer & Form Event Listeners */
+    const bagOverlay = document.getElementById('bag-overlay');
+    document.getElementById('open-bag-btn').addEventListener('click', () => {
+      bagOverlay.classList.add('open');
+      document.getElementById('bag-confirmation').classList.remove('visible');
+    });
+    document.getElementById('close-bag-btn').addEventListener('click', () => {
+      bagOverlay.classList.remove('open');
+    });
+    bagOverlay.addEventListener('click', (e) => {
+      if (e.target === bagOverlay) bagOverlay.classList.remove('open');
+    });
+
+    document.getElementById('reserve-btn').addEventListener('click', () => {
+      bag.length = 0;
+      renderBag();
+      document.getElementById('bag-confirmation').classList.add('visible');
+    });
+
+    document.getElementById('inquiry-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      e.target.reset();
+      document.getElementById('inquiry-confirmation').classList.add('visible');
+    });
+
+    /* Initial Boot */
+    updateFlightUI();
+    renderMerchGrid();
+    renderBag();
+  </script>
+</body>
+</html>
